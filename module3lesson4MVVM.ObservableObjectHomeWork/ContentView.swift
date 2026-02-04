@@ -1,21 +1,22 @@
-//
-//  ContentView.swift
-//  module3lesson4MVVM.ObservableObjectHomeWork
-//
-//  Created by Максим Минаков on 04.02.2026.
-//
-
 import SwiftUI
+import Combine
 
+// View
 struct ContentView: View {
+    @StateObject var viewModel = ContentViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ScrollView (.vertical, showsIndicators: true) {
+            VStack (spacing: 253){
+                NewsView(news: viewModel.news)
+                
+                ButtonView(
+                    onGetNews: viewModel.getNews,
+                    onResetNews: viewModel.resetNews
+                )
+            }
+            .padding(20)
         }
-        .padding()
     }
 }
 
