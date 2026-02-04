@@ -11,10 +11,11 @@ struct ButtonView: View {
                 onGetNews()
             } label: {
                 Text("Get news")
-                    .font(.largeTitle.italic())
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(.white)
             }
-            .frame(maxWidth: .infinity, maxHeight: 60)
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
             .background(
                 RoundedRectangle(cornerRadius: 20)
                     .fill(.green)
@@ -25,10 +26,11 @@ struct ButtonView: View {
                 onResetNews()
             } label: {
                 Text("Reset news")
+                    .font(.system(size: 16, weight: .medium))
                     .foregroundStyle(.white)
-                    .font(.largeTitle.italic())
             }
-            .frame(maxWidth: .infinity, maxHeight: 60)
+            .frame(maxWidth: .infinity)
+            .frame(height: 60)
             .background(
                 RoundedRectangle(cornerRadius: 20)
                     .fill(.red)
